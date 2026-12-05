@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id" data-accent="mono">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#030303">
+  <title>MorphJS — Dynamic JavaScript Morphing</title>
+  <meta name="description" content="Portofolio Than: developer bot WhatsApp dan Telegram.">
+  <link rel="canonical" href="%SITE_URL%/">
+
+  <!-- Favicon -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/img/favicon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+
+  <!-- Preview link (WhatsApp, Telegram, Discord, dll). %SITE_URL% diisi otomatis oleh server -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MorphJS">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="MorphJS — Dynamic JavaScript Morphing">
+  <meta property="og:description" content="Portofolio Than: developer bot WhatsApp dan Telegram.">
+  <meta property="og:url" content="%SITE_URL%/">
+  <meta property="og:image" content="%SITE_URL%/img/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo MorphJS">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MorphJS — Dynamic JavaScript Morphing">
+  <meta name="twitter:description" content="Portofolio Than: developer bot WhatsApp dan Telegram.">
+  <meta name="twitter:image" content="%SITE_URL%/img/og-image.jpg">
+
+  <!-- Font: Manrope (teks) + JetBrains Mono (angka & kode) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <link rel="stylesheet" href="/css/style.css">
+
+  <!-- Terapkan preferensi tersimpan lebih awal agar layar tidak berkedip -->
+  <script>
+    try {
+      var s = localStorage;
+      if (s.getItem('accent')) document.documentElement.dataset.accent = s.getItem('accent');
+      if (s.getItem('sidebar') === 'collapsed') document.documentElement.classList.add('sb-collapsed');
+    } catch (e) {}
+  </script>
+  <script src="/js/app.js" defer></script>
+</head>
+<body>
+  <div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+  <canvas id="sparks" aria-hidden="true"></canvas>
+
+  <header class="nav">
+    <div class="nav-in">
+      <a class="brand" href="#top"><img src="/img/logo.png" alt="" width="28" height="28"><b>MorphJS</b></a>
+      <div class="nav-r">
+        <a class="apibtn" href="/terminal"><i class="fa-solid fa-book-open"></i><span class="lg">Dokumentasi API</span><span class="sm">API</span></a>
+        <div class="accents" role="group" aria-label="Warna tema">
+        <button type="button" class="dot" data-accent="mono" aria-label="Hitam putih"></button>
+        <button type="button" class="dot" data-accent="cyan" aria-label="Cyan"></button>
+        <button type="button" class="dot" data-accent="violet" aria-label="Ungu"></button>
+        <button type="button" class="dot" data-accent="rose" aria-label="Pink"></button>
+        <button type="button" class="dot" data-accent="amber" aria-label="Kuning"></button>
+        <button type="button" class="dot" data-accent="lime" aria-label="Hijau"></button>
+      </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero rise">
+      <p class="eyebrow mono">PORTOFOLIO</p>
+      <h1>Halo, aku <span class="neon">Than</span></h1>
+      <p class="lead">Seorang developer yang suka membuat bot WhatsApp dan Telegram, serta mengotomatisasi hal-hal yang membosankan. Selamat datang di rumah digitalku!</p>
+    </section>
+
+    <section id="about" class="rise">
+      <h2 class="sec"><em>01</em>Tentang</h2>
+      <div class="box">
+        <p>Aku Than, pelajar yang gemar ngoding dengan Node.js. Aku senang bereksperimen, belajar hal baru setiap hari, dan membangun sesuatu yang bermanfaat. Teks ini bisa kamu ganti sesukamu.</p>
+        <div class="chips"><span>Node.js</span><span>Bot WhatsApp</span><span>Bot Telegram</span><span>Otomatisasi</span></div>
+      </div>
+    </section>
+
+    <section id="kontak" class="rise">
+      <h2 class="sec"><em>02</em>Sosial Media</h2>
+      <div class="links">
+        <a class="row" style="--c:#25d366" href="https://wa.me/6285161961107" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i><span class="t"><b>WhatsApp</b><small class="mono">Chat langsung</small></span><i class="fa-solid fa-arrow-up-right-from-square go"></i></a>
+        <a class="row" style="--c:#2aabee" href="https://t.me/thanror" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i><span class="t"><b>Telegram</b><small class="mono">@thanror</small></span><i class="fa-solid fa-arrow-up-right-from-square go"></i></a>
+        <a class="row" style="--c:#e6edf3" href="https://github.com/than-xs" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i><span class="t"><b>GitHub</b><small class="mono">than-xs</small></span><i class="fa-solid fa-arrow-up-right-from-square go"></i></a>
+        <a class="row" style="--c:#e1306c" href="https://www.instagram.com/thanror_" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i><span class="t"><b>Instagram</b><small class="mono">@thanror_</small></span><i class="fa-solid fa-arrow-up-right-from-square go"></i></a>
+        <a class="row" style="--c:#25f4ee" href="https://www.tiktok.com/@thanror_" target="_blank" rel="noopener"><i class="fa-brands fa-tiktok"></i><span class="t"><b>TikTok</b><small class="mono">@thanror_</small></span><i class="fa-solid fa-arrow-up-right-from-square go"></i></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot rise">
+    <div class="clock mono" id="clock">00:00:00</div>
+    <div class="date mono" id="date"></div>
+    <div class="vizs"><div class="viz"></div><div class="viz alt"></div></div>
+  </footer>
+</body>
+</html>

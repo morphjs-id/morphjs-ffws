@@ -1,0 +1,20 @@
+{
+  "name": "website-base",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Base website + REST API menggunakan Express 5 (ESM)",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "engines": {
+    "node": "24.x"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0"
+  }
+}
