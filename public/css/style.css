@@ -1,0 +1,199 @@
+/* ==========================================================================
+   MorphJS — Dark Glass, default hitam-putih (ganti warna lewat titik di navbar)
+   Warna tema ada di variabel --accent-rgb (diganti lewat data-accent).
+   ========================================================================== */
+:root{--bg:#030303;--text:#f2f3f7;--muted:#8f93a3;--panel:rgba(255,255,255,.035);--line:rgba(255,255,255,.13);
+--ok:#7ee0a8;--bad:#ff8f9a;--accent-rgb:238,240,246;--a:rgb(var(--accent-rgb));--glow:rgba(var(--accent-rgb),.3);
+--r:8px;--ease:cubic-bezier(.22,1,.36,1);--font:"Chakra Petch",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+[data-accent=cyan]{--accent-rgb:34,211,238}[data-accent=violet]{--accent-rgb:167,139,250}[data-accent=rose]{--accent-rgb:244,114,182}
+[data-accent=amber]{--accent-rgb:251,191,36}[data-accent=lime]{--accent-rgb:163,230,53}
+
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font:14px/1.65 var(--font);color:var(--text);background:var(--bg);overflow-x:hidden}
+body.lock{overflow:hidden}
+/* Latar belakang: cahaya lembut yang bergerak pelan (warna mengikuti tema) + bintang */
+.bg{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+.bg i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(var(--accent-rgb),.2),transparent 66%);
+animation:drift 26s ease-in-out infinite alternate;will-change:transform,opacity}
+.bg i:nth-child(1){width:64vmax;height:64vmax;left:-22vmax;top:-24vmax}
+.bg i:nth-child(2){width:52vmax;height:52vmax;right:-20vmax;top:28vh;animation-duration:32s;animation-delay:-9s}
+.bg i:nth-child(3){width:48vmax;height:48vmax;left:8vw;bottom:-28vmax;animation-duration:38s;animation-delay:-16s}
+@keyframes drift{0%{transform:translate3d(0,0,0) scale(1);opacity:.55}50%{transform:translate3d(7vw,5vh,0) scale(1.14);opacity:1}100%{transform:translate3d(-6vw,9vh,0) scale(.96);opacity:.7}}
+#sparks{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+h1,h2,p{margin:0}a{color:inherit;text-decoration:none}
+.mono{font-family:var(--mono)}.muted{color:var(--muted)}
+.neon{color:var(--a);text-shadow:0 0 18px var(--glow)}
+:focus-visible{outline:2px solid var(--a);outline-offset:3px;border-radius:4px}
+
+/* Elemen dasar: panel tipis dengan sudut tajam + penanda sudut */
+.box,.panel{position:relative;border:1px solid var(--line);border-radius:var(--r);background:var(--panel)}
+.box{padding:18px}
+.box::before,.box::after,.panel::before,.panel::after{content:"";position:absolute;width:11px;height:11px;border:0 solid var(--a);pointer-events:none}
+.box::before,.panel::before{top:-1px;left:-1px;border-top-width:2px;border-left-width:2px;border-top-left-radius:var(--r)}
+.box::after,.panel::after{right:-1px;bottom:-1px;border-bottom-width:2px;border-right-width:2px;border-bottom-right-radius:var(--r)}
+
+main{max-width:700px;margin:0 auto;padding:22px 18px 12px;display:flex;flex-direction:column;gap:38px}
+.sec{display:flex;align-items:center;gap:10px;margin-bottom:12px;font:500 12px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.sec em{font-style:normal;color:var(--a)}.sec i{color:var(--a)}
+.sec::after{content:"";flex:1;height:1px;background:var(--line)}.sec small{order:3;letter-spacing:.06em;font-size:11px}
+
+/* Navbar */
+.nav{position:sticky;top:0;z-index:20;background:rgba(3,3,3,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:700px;margin:0 auto;padding:9px 18px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:9px;font-size:15px;letter-spacing:.04em}.brand img{border-radius:4px}
+.nav-r{margin-left:auto;display:flex;align-items:center;gap:12px}
+.apibtn{display:flex;align-items:center;gap:7px;padding:5px 12px;border:1px solid var(--line);border-radius:6px;font:500 12.5px var(--font);
+color:var(--text);transition:transform .18s ease,border-color .2s,background .2s}
+.apibtn .sm{display:none}.apibtn:active{transform:scale(.95)}
+@media (hover:hover){.apibtn:hover{border-color:var(--a);background:rgba(var(--accent-rgb),.08)}}
+.accents{display:flex;gap:6px}
+.dot{width:15px;height:15px;padding:0;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:transform .2s}
+.dot:active{transform:scale(.88)}
+.dot[data-accent=mono]{background:#eef0f6}.dot[data-accent=cyan]{background:#22d3ee}.dot[data-accent=violet]{background:#a78bfa}
+.dot[data-accent=rose]{background:#f472b6}.dot[data-accent=amber]{background:#fbbf24}.dot[data-accent=lime]{background:#a3e635}
+[data-accent=mono] .dot[data-accent=mono],[data-accent=cyan] .dot[data-accent=cyan],[data-accent=violet] .dot[data-accent=violet],
+[data-accent=rose] .dot[data-accent=rose],[data-accent=amber] .dot[data-accent=amber],[data-accent=lime] .dot[data-accent=lime]{border-color:#fff;box-shadow:0 0 0 2px #000 inset}
+
+/* Portofolio */
+.hero{display:flex;flex-direction:column;gap:10px;padding-top:6vh}
+.eyebrow{font-size:11px;letter-spacing:.3em;color:var(--muted)}
+h1{font-size:clamp(32px,8vw,54px);font-weight:700;line-height:1.08;letter-spacing:-.01em}
+.lead{max-width:50ch;color:#b9bdcc}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.chips span{padding:2px 10px;border:1px solid var(--line);border-radius:4px;font:12px var(--mono);color:var(--muted)}
+.links{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;align-items:center;gap:14px;padding:11px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);transition:transform .25s var(--ease),border-color .25s}
+.row>i:first-child{display:grid;place-items:center;width:38px;height:38px;flex:none;border:1px solid var(--line);border-radius:6px;font-size:19px;color:var(--c)}
+.row .t{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35}.row b{font-weight:600;font-size:14px}
+.row small{font-size:11.5px;color:var(--muted)}.row .go{font-size:11px;color:var(--muted)}
+.row:active{transform:scale(1.02);border-color:var(--c)}
+@media (hover:hover){.row:hover{border-color:var(--c)}}
+
+/* Tombol */
+.btn{display:inline-block;padding:8px 24px;border:1px solid var(--a);border-radius:6px;font:600 13px var(--font);color:#050505;background:var(--a);
+cursor:pointer;transition:transform .18s ease,filter .2s ease}
+.btn:active{transform:scale(.95);filter:brightness(.9)}.btn:disabled{opacity:.6;cursor:wait}
+
+/* Halaman API */
+.con-title{font-size:clamp(24px,5.5vw,34px);font-weight:700;margin-bottom:4px}
+.termux{display:inline-grid;place-items:center;min-width:1.55em;padding:0 .3em;margin-right:.35em;border:1.5px solid var(--a);border-radius:.25em;
+font:600 .7em/1.5 var(--mono);color:var(--a);vertical-align:.12em}
+#list{display:flex;flex-direction:column;gap:28px}
+.eplist{display:flex;flex-direction:column;gap:8px}
+.ep{display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px;text-align:left;font:inherit;color:inherit;cursor:pointer;
+border:1px solid var(--line);border-radius:var(--r);background:var(--panel);transition:transform .2s var(--ease),border-color .2s}
+.ep:active{transform:scale(.98);border-color:var(--a)}
+@media (hover:hover){.ep:hover{border-color:var(--a)}}
+.ep .t{flex:1;min-width:0;display:flex;flex-direction:column}.ep b{font-weight:600;font-size:14px}
+.ep .p{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ep .go{color:var(--muted);font-size:11px}
+.empty{padding:14px;border:1px dashed var(--line);border-radius:var(--r);text-align:center;color:var(--muted);font-size:13px}
+.m{padding:1px 8px;border-radius:4px;font:500 11px var(--mono);color:var(--ok);background:rgba(126,224,168,.1)}.m.POST{color:#fbbf24;background:rgba(251,191,36,.1)}
+
+/* Panel eksekusi — warna HITAM-PUTIH TETAP: semua warna di sini sengaja tidak memakai --a / data-accent */
+#sheet{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;visibility:hidden;transition:visibility .3s}
+#sheet.on{visibility:visible}
+#sheet .scrim{position:absolute;inset:0;background:rgba(0,0,0,.78);opacity:0;transition:opacity .3s}
+#sheet.on .scrim{opacity:1}
+.panel{--a:#f4f4f5;--accent-rgb:244,244,245;--line:#2b2b2f;--text:#ececee;--muted:#85858c;--glow:transparent;--ok:#4ade80;--bad:#fb7185;
+width:100%;max-width:620px;max-height:88vh;display:flex;flex-direction:column;color:var(--text);background:#09090b;border:1px solid #232327;border-radius:16px 16px 0 0;
+box-shadow:0 -12px 60px rgba(0,0,0,.85);transform:translateY(40px);opacity:0;transition:transform .4s var(--ease),opacity .3s}
+#sheet.on .panel{transform:none;opacity:1}
+.panel::before,.panel::after{display:none}
+@media(min-width:700px){#sheet{align-items:center}.panel{border-radius:16px}}
+.panel :focus-visible{outline:1px solid #fff;outline-offset:2px}
+.panel-h{display:flex;align-items:center;gap:10px;padding:13px 16px;border-bottom:1px solid var(--line);font-size:15px}
+.panel-h .bolt{color:#fff;font-size:14px}
+.panel-h b{font-weight:600;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.panel-b{display:flex;flex-direction:column;gap:14px;padding:14px 16px 20px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#333 transparent}
+.panel .m{color:#4ade80;background:rgba(74,222,128,.12)}.panel .m.POST{color:#fbbf24;background:rgba(251,191,36,.12)}
+.desc{margin:0;font-size:12.5px;line-height:1.7;color:var(--muted)}
+.desc:empty{display:none}
+.x{margin-left:auto}
+.fields{display:grid;gap:10px}.fields label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted)}
+.fields input{padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:#000;color:#fff;caret-color:#fff;font:13px var(--mono);transition:border-color .2s,box-shadow .2s}
+.fields input::placeholder{color:#4b4b52}
+.fields input:focus{outline:none;border-color:#a1a1aa;box-shadow:0 0 0 3px rgba(255,255,255,.07)}
+
+/* Tombol jalankan: kaca (glassmorphism) hitam-putih dengan ikon play */
+.runrow{display:flex;align-items:center;gap:12px}
+.play{position:relative;width:56px;height:38px;display:grid;place-items:center;padding:0;overflow:hidden;cursor:pointer;color:#fff;
+border:1px solid rgba(255,255,255,.26);border-radius:11px;
+background:linear-gradient(150deg,rgba(255,255,255,.18),rgba(255,255,255,.04) 70%);
+-webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -8px 14px rgba(0,0,0,.35),0 6px 18px rgba(0,0,0,.65);
+transition:transform .2s var(--ease),border-color .25s,box-shadow .3s,background .25s}
+.play .pi{width:17px;height:17px;fill:currentColor;transform:translateX(1px);filter:drop-shadow(0 0 5px rgba(255,255,255,.5));transition:transform .3s var(--ease)}
+.play::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.3) 50%,transparent 62%);transform:translateX(-130%);transition:transform .7s var(--ease);pointer-events:none}
+@media (hover:hover){
+  .play:hover{border-color:rgba(255,255,255,.65);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -8px 14px rgba(0,0,0,.35),0 6px 22px rgba(0,0,0,.7),0 0 20px rgba(255,255,255,.14)}
+  .play:hover .pi{transform:translateX(3px)}
+  .play:hover::after{transform:translateX(130%)}
+}
+.play:active{transform:scale(.92)}
+.play .sp{display:none;width:15px;height:15px;border:2px solid rgba(255,255,255,.22);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+.play.busy{cursor:progress;border-color:rgba(255,255,255,.45)}
+.play.busy .pi{display:none}.play.busy .sp{display:block}
+.state{font-size:11.5px;color:#7a7a7a;letter-spacing:.04em}
+
+.runrow{flex-wrap:wrap}
+.state{font-size:11.5px;color:var(--muted);letter-spacing:.04em;margin-right:auto}
+.reset{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px;border:1px solid var(--line);border-radius:9px;background:transparent;color:#d4d4d8;font:500 12px var(--mono);cursor:pointer;transition:border-color .2s,color .2s,transform .15s}
+.reset i{font-size:11px}.reset:active{transform:scale(.95)}
+@media (hover:hover){.reset:hover{border-color:#a1a1aa;color:#fff}}
+
+.blk-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;font:600 11px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.blk-h>i,.blk-h .termux{color:#fff}.blk-h .termux{font-size:11px;margin:0;border-color:#52525b}.blk-h .ico-btn{margin-left:auto}.blk-h .ico-btn+.ico-btn{margin-left:0}.blk-h .tabs{display:flex;gap:5px;overflow-x:auto}
+.tab{flex:none;padding:3px 9px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--muted);font:500 11px var(--font);text-transform:none;letter-spacing:0;cursor:pointer;transition:.2s}
+.tab:active{transform:scale(.95)}.tab.on{color:#000;background:#f4f4f5;border-color:#f4f4f5}
+.ico-btn{width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--line);border-radius:7px;background:transparent;color:#e4e4e7;cursor:pointer;transition:border-color .2s,transform .15s,color .2s}
+.ico-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ico-btn:active{transform:scale(.9);border-color:#fff}
+@media (hover:hover){.ico-btn:hover{border-color:#a1a1aa;color:#fff}}
+.out{margin:0;padding:12px;max-height:280px;overflow:auto;border-radius:8px;background:#000;border:1px solid var(--line);color:#d4d4d8;font-size:12px;line-height:1.6;white-space:pre-wrap;word-break:break-word;scrollbar-width:thin;scrollbar-color:#333 transparent}
+.out.wait{min-height:54px}
+.out.wait::after{content:"▍";color:#fff;animation:blink 1s steps(2,start) infinite}
+@keyframes blink{to{visibility:hidden}}
+.linkbox{padding:10px 12px;border-radius:8px;border:1px dashed #3a3a40;background:#000;font-size:12px;word-break:break-all;color:#b4b4bb}
+.linkbox a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.badge{padding:1px 9px;border-radius:6px;font:600 12px var(--mono);letter-spacing:0;text-transform:none;color:#d4d4d8;background:rgba(255,255,255,.08)}
+.badge.ok{color:#4ade80;background:rgba(74,222,128,.13)}.badge.bad{color:#fb7185;background:rgba(251,113,133,.14)}
+.jk{color:#e4e4e7}.js{color:#86efac}.jd{color:#fcd34d}.jb{color:#f9a8d4}.jn{color:#71717a}
+#res:not([hidden]){animation:rise .5s var(--ease)}
+#toast{position:fixed;left:50%;bottom:26px;z-index:90;padding:9px 16px;border-radius:8px;border:1px solid var(--line);background:rgba(12,12,14,.96);font:500 13px var(--font);
+transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s var(--ease)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* Footer: jam, tanggal, visualizer (memakai transform agar ringan di HP kentang) */
+.foot{display:flex;flex-direction:column;align-items:center;gap:3px;padding:34px 16px 40px;text-align:center}
+.clock{font-size:clamp(22px,5vw,28px);font-weight:500;letter-spacing:.08em;text-shadow:0 0 14px var(--glow)}
+.date{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.vizs{display:flex;gap:22px;margin-top:12px}
+.viz{display:flex;align-items:flex-end;gap:3px;height:20px}.viz.alt{align-items:center}
+.viz i{width:3px;height:20px;border-radius:2px;background:var(--a);transform-origin:50% 100%;transform:scaleY(.2);
+animation:bounce var(--d,1.2s) ease-in-out var(--l,0s) infinite;will-change:transform}
+.viz.alt i{transform-origin:50% 50%}
+@keyframes bounce{0%,100%{transform:scaleY(.2);opacity:.45}50%{transform:scaleY(1);opacity:.95}}
+
+/* Animasi masuk — aman: kalau animasi mati, elemen tetap terlihat */
+.rise{animation:rise .6s var(--ease) both;animation-delay:calc(var(--i,0)*70ms)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* Loading halaman API */
+#boot{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:var(--bg);
+transition:opacity .5s ease,visibility .5s;animation:bootOut .5s ease 6s forwards}
+#boot.hide{opacity:0;visibility:hidden}
+@keyframes bootOut{to{opacity:0;visibility:hidden}}
+#boot strong{font-size:13px;letter-spacing:.35em;padding-left:.35em}
+.ring{position:relative;width:78px;height:78px;display:grid;place-items:center}
+.ring::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--line);border-top-color:var(--a);animation:spin 1s linear infinite}
+.ring::after{content:"";position:absolute;inset:9px;border-radius:50%;border:1px solid var(--line);border-bottom-color:var(--a);animation:spin 1.6s linear infinite reverse}
+.ring img{border-radius:6px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.steps{width:min(270px,78vw);display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted)}
+.steps div{display:flex;justify-content:space-between;opacity:0;transform:translateY(5px);transition:opacity .3s,transform .3s}
+.steps div.on{opacity:1;transform:none}.steps b{font-weight:500;color:var(--a)}
+.pbar{width:min(270px,78vw);height:2px;background:var(--line)}.pbar i{display:block;height:100%;width:0;background:var(--a);transition:width .5s ease}
+
+@media(max-width:560px){.apibtn .lg{display:none}.apibtn .sm{display:inline}.nav-r{gap:8px}.nav-in{gap:8px}.apibtn{padding:5px 9px;gap:5px}.accents{gap:5px}.dot{width:13px;height:13px}main{gap:32px}}
+@media(max-width:380px){.brand b{display:none}}
